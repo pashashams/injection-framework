@@ -1,0 +1,270 @@
+/* Shared, framework-agnostic graph seed data.
+   This is the single source of truth used BOTH by the seed script
+   (server/seed.js) and as the frontend's offline fallback. */
+
+export const DATA = {
+  framework: {
+    id: "framework", title: "Injection Framework", category: "Framework", type: "center",
+    description:
+      "A strategic operating model for deliberately injecting capability — belief, validated knowledge, people, and external access — into an organization so it can think, build, and move at a higher level.",
+    whyItMatters:
+      "Capability rarely emerges by accident. The framework makes the inputs explicit, so leaders can engineer where advantage actually comes from.",
+    examples: ["Founders mapping their unfair advantages", "Designing an org's capability roadmap", "Diagnosing why execution stalls"],
+    children: ["mindset", "science", "talent", "network"],
+  },
+
+  /* ---------- MINDSET ---------- */
+  mindset: {
+    id: "mindset", title: "Mindset Injection", category: "Mindset Injection", type: "head",
+    description:
+      "Defines the belief system, execution logic, and decision culture that shape how people interpret problems and act under uncertainty.",
+    whyItMatters:
+      "Two teams with identical resources diverge entirely based on how they think. Mindset is the operating system everything else runs on.",
+    examples: ["Setting a founding decision doctrine", "Codifying execution standards", "Aligning culture before scaling"],
+    children: ["founder-mindset", "execution-discipline", "decision-frameworks", "cultural-alignment", "strategic-beliefs", "risk-appetite", "customer-obsession"],
+  },
+  "founder-mindset": { id: "founder-mindset", title: "Founder Mindset", category: "Mindset Injection", type: "child",
+    description: "Ownership, urgency, and first-principles thinking held at every level — not just by founders.", whyItMatters: "It compresses decision latency and keeps the organization acting like it still has everything to prove.", examples: ["Acting like an owner, not a renter", "Reasoning from first principles"] },
+  "execution-discipline": { id: "execution-discipline", title: "Execution Discipline", category: "Mindset Injection", type: "child",
+    description: "The standards, cadence, and follow-through that turn intent into shipped reality.", whyItMatters: "Strategy is cheap; disciplined execution is the rare, compounding asset.", examples: ["Weekly shipping cadence", "Closing the loop on every commitment"] },
+  "decision-frameworks": { id: "decision-frameworks", title: "Decision Frameworks", category: "Mindset Injection", type: "child",
+    description: "Repeatable mental models for choosing well when information is incomplete.", whyItMatters: "Frameworks make good judgment teachable and scalable beyond the founders.", examples: ["Reversible vs. irreversible decisions", "Expected-value thinking"] },
+  "cultural-alignment": { id: "cultural-alignment", title: "Cultural Alignment", category: "Mindset Injection", type: "child",
+    description: "Shared values and behavioral norms that let distributed people act coherently.", whyItMatters: "Culture is the coordination mechanism that scales when process can't keep up.", examples: ["Written values with teeth", "Hiring and firing on culture"] },
+  "strategic-beliefs": { id: "strategic-beliefs", title: "Strategic Beliefs", category: "Mindset Injection", type: "child",
+    description: "The non-obvious convictions about the market the organization is willing to bet on.", whyItMatters: "Differentiated beliefs are the source of non-consensus, high-return moves.", examples: ["A contrarian thesis on the market", "Where the puck is going"] },
+  "risk-appetite": { id: "risk-appetite", title: "Risk Appetite", category: "Mindset Injection", type: "child",
+    description: "A deliberate stance on which risks to take, avoid, or hedge.", whyItMatters: "Calibrated risk-taking separates bold compounding from reckless gambling.", examples: ["Bet-sizing big initiatives", "Pre-mortems on downside"] },
+  "customer-obsession": { id: "customer-obsession", title: "Customer Obsession", category: "Mindset Injection", type: "child",
+    description: "An organizational reflex to start every problem from the customer's reality.", whyItMatters: "It keeps the product honest and immune to internal politics.", examples: ["Founders in support queues", "Decisions traced to a real user"] },
+
+  /* ---------- SCIENCE ---------- */
+  science: {
+    id: "science", title: "Science Injection", category: "Science Injection", type: "head",
+    description:
+      "Injects validated knowledge, research-backed methods, and domain-specific scientific reasoning into products, processes, and decisions.",
+    whyItMatters:
+      "Rigor is a moat. Decisions grounded in evidence beat opinion-driven competitors over time.",
+    examples: ["Standing up an evidence pipeline", "Recruiting a scientific advisory board", "Building proprietary models"],
+    children: ["research-papers", "scientific-advisors", "domain-models", "experimental-design", "validation-methods", "datasets", "ip", "labs"],
+  },
+  "research-papers": { id: "research-papers", title: "Research Papers", category: "Science Injection", type: "child",
+    description: "The frontier literature that keeps the organization current and credible.", whyItMatters: "Reading the frontier early is the cheapest form of R&D advantage.", examples: ["Internal paper-reading club", "Tracking key labs and authors"] },
+  "scientific-advisors": { id: "scientific-advisors", title: "Scientific Advisors", category: "Science Injection", type: "child",
+    description: "Domain experts who pressure-test direction and lend credibility.", whyItMatters: "The right advisor compresses years of learning into a single conversation.", examples: ["Quarterly advisory reviews", "Expert sign-off on methods"] },
+  "domain-models": { id: "domain-models", title: "Domain Models", category: "Science Injection", type: "child",
+    description: "Formal models that encode how the relevant system actually behaves.", whyItMatters: "A good model turns guesswork into prediction and defensible IP.", examples: ["Simulation of the core process", "Predictive scoring models"] },
+  "experimental-design": { id: "experimental-design", title: "Experimental Design", category: "Science Injection", type: "child",
+    description: "Rigorous methods for testing ideas without fooling yourself.", whyItMatters: "Clean experiments are the difference between learning and storytelling.", examples: ["Controlled A/B tests", "Pre-registered hypotheses"] },
+  "validation-methods": { id: "validation-methods", title: "Validation Methods", category: "Science Injection", type: "child",
+    description: "Standards for proving a claim holds before it ships.", whyItMatters: "Validation protects the brand from confident-but-wrong decisions.", examples: ["Hold-out evaluation sets", "Independent replication"] },
+  datasets: { id: "datasets", title: "Datasets", category: "Science Injection", type: "child",
+    description: "Proprietary and curated data that powers models and insight.", whyItMatters: "Unique data is one of the few durable advantages in a copyable world.", examples: ["Hard-to-get labeled data", "Continuous data flywheels"] },
+  ip: { id: "ip", title: "Intellectual Property", category: "Science Injection", type: "child",
+    description: "Patents, trade secrets, and protected methods that fence the moat.", whyItMatters: "IP converts research effort into defensible, financeable assets.", examples: ["Core method patents", "Protected trade secrets"] },
+  labs: { id: "labs", title: "Labs & Research Centers", category: "Science Injection", type: "child",
+    description: "Owned or partnered environments where new capability is built.", whyItMatters: "Dedicated space for invention keeps the future from being crowded out by the present.", examples: ["University lab partnership", "Internal research unit"] },
+
+  /* ---------- TALENT ---------- */
+  talent: {
+    id: "talent", title: "Talent Injection", category: "Talent Injection", type: "head",
+    description:
+      "Connects the organization to people, experts, academic networks, and execution talent that raise the quality of thinking, building, and delivery.",
+    whyItMatters:
+      "Capability ultimately lives in people. The talent you can reach defines your ceiling.",
+    examples: ["Building an expert bench", "Designing a hiring pipeline", "Tapping academic networks"],
+    children: ["key-people", "university-professors", "research-centers", "expert-operators", "technical-mentors", "hiring-pipeline", "talent-communities", "specialized-consultants"],
+  },
+  "key-people": { id: "key-people", title: "Key People", category: "Talent Injection", type: "child",
+    description: "The small number of individuals who disproportionately move outcomes.", whyItMatters: "A few exceptional people often outperform an entire average department.", examples: ["A magnet senior hire", "A founding domain expert"] },
+  "university-professors": { id: "university-professors", title: "University Professors", category: "Talent Injection", type: "child",
+    description: "Academic leaders who bring depth, students, and credibility.", whyItMatters: "Professors are a pipeline to both frontier ideas and emerging talent.", examples: ["Advisory + lab access", "Recruiting top graduates"] },
+  "research-centers": { id: "research-centers", title: "Research Centers", category: "Talent Injection", type: "child",
+    description: "Institutions whose people and infrastructure you can partner with.", whyItMatters: "Partnering beats building when the capability already exists elsewhere.", examples: ["Joint research programs", "Shared infrastructure"] },
+  "expert-operators": { id: "expert-operators", title: "Expert Operators", category: "Talent Injection", type: "child",
+    description: "People who have done the specific hard thing before, at scale.", whyItMatters: "Operators turn theory into shipped systems and avoid known traps.", examples: ["A scaling-stage VP", "A proven GTM leader"] },
+  "technical-mentors": { id: "technical-mentors", title: "Technical Mentors", category: "Talent Injection", type: "child",
+    description: "Senior practitioners who level up the internal team.", whyItMatters: "Mentorship compounds — it multiplies every hire it touches.", examples: ["Architecture reviews", "Craft coaching"] },
+  "hiring-pipeline": { id: "hiring-pipeline", title: "Hiring Pipeline", category: "Talent Injection", type: "child",
+    description: "The repeatable machine for finding, assessing, and closing talent.", whyItMatters: "A pipeline turns hiring from a scramble into a strategic capability.", examples: ["Always-on sourcing", "Structured assessments"] },
+  "talent-communities": { id: "talent-communities", title: "Talent Communities", category: "Talent Injection", type: "child",
+    description: "Networks and ecosystems where the right people already gather.", whyItMatters: "Being present where talent lives lowers the cost of every future hire.", examples: ["Open-source communities", "Specialist guilds"] },
+  "specialized-consultants": { id: "specialized-consultants", title: "Specialized Consultants", category: "Talent Injection", type: "child",
+    description: "On-demand expertise for narrow, high-stakes problems.", whyItMatters: "Consultants inject capability fast without permanent headcount.", examples: ["Regulatory specialists", "Niche technical audits"] },
+
+  /* ---------- NETWORK ---------- */
+  network: {
+    id: "network", title: "Network Injection", category: "Network Injection", type: "head",
+    description:
+      "Expands the organization's external leverage by connecting it to people, institutions, capital, distribution, credibility, and opportunity flows.",
+    whyItMatters:
+      "No organization wins alone. Networks convert relationships into reach, trust, and momentum.",
+    examples: ["Building strategic partnerships", "Opening distribution channels", "Securing aligned capital"],
+    // "investor" is a real sub-branch (it has its own children). It is placed
+    // early in the fan so its outward direction points up-and-right into open
+    // canvas space — its child cluster then sits at mid-height (clear of the
+    // bottom edge and the right-side detail panel) and reads as a deeper layer.
+    children: ["strategic-partners", "investor", "customers", "advisors", "ai-root", "industry-communities", "government-relations", "media-narrative", "distribution-channels"],
+  },
+  "strategic-partners": { id: "strategic-partners", title: "Strategic Partners", category: "Network Injection", type: "child",
+    description: "Organizations whose interests align to create shared advantage.", whyItMatters: "The right partner gives you reach and credibility you can't build alone.", examples: ["Platform integrations", "Co-selling alliances"] },
+  customers: { id: "customers", title: "Customers", category: "Network Injection", type: "child",
+    description: "The relationships and feedback loops with those you serve.", whyItMatters: "Engaged customers become your roadmap, your references, and your moat.", examples: ["Design-partner programs", "Customer advisory boards"] },
+  advisors: { id: "advisors", title: "Advisors", category: "Network Injection", type: "child",
+    description: "Trusted guides who open doors and sharpen judgment.", whyItMatters: "Advisors lend you their network and pattern-recognition at low cost.", examples: ["Warm intros to buyers", "Board-level guidance"] },
+  "industry-communities": { id: "industry-communities", title: "Industry Communities", category: "Network Injection", type: "child",
+    description: "The forums and circles where your sector's momentum forms.", whyItMatters: "Presence in the right rooms turns into deals, hires, and signal.", examples: ["Standards bodies", "Invite-only summits"] },
+  "government-relations": { id: "government-relations", title: "Government Relations", category: "Network Injection", type: "child",
+    description: "Engagement with regulators, agencies, and public institutions.", whyItMatters: "In regulated markets, access and trust here can decide the outcome.", examples: ["Policy consultations", "Public-sector pilots"] },
+  "media-narrative": { id: "media-narrative", title: "Media & Narrative", category: "Network Injection", type: "child",
+    description: "The story the market tells about you, and who amplifies it.", whyItMatters: "Narrative shapes how talent, capital, and customers perceive your trajectory.", examples: ["Earned press", "A clear category story"] },
+  "distribution-channels": { id: "distribution-channels", title: "Distribution Channels", category: "Network Injection", type: "child",
+    description: "The routes through which your product reaches the market.", whyItMatters: "A great product with no distribution loses to a good one with reach.", examples: ["Channel partnerships", "Marketplace presence"] },
+
+  /* ---------- INVESTOR (sub-branch of NETWORK) ---------- */
+  investor: {
+    id: "investor", title: "Investor Injection", category: "Network Injection", type: "investor",
+    description:
+      "Connecting the project to aligned capital, investor trust, fundraising narratives, and strategic financial partners.",
+    whyItMatters:
+      "Capital is not just money — it carries credibility, networks, and discipline. The right investors compound everything else.",
+    examples: ["Designing a capital roadmap", "Crafting a fundable narrative", "Sequencing aligned investors"],
+    children: ["angel-investors", "venture-capital", "strategic-investors", "pitch-narrative", "due-diligence", "capital-roadmap"],
+  },
+  "angel-investors": { id: "angel-investors", title: "Angel Investors", category: "Investor Injection", type: "child",
+    description: "Early individual backers who bet on people before proof.", whyItMatters: "Angels provide first capital plus hands-on belief when risk is highest.", examples: ["Operator angels", "First-check believers"] },
+  "venture-capital": { id: "venture-capital", title: "Venture Capital", category: "Investor Injection", type: "child",
+    description: "Institutional funds backing high-growth, high-risk trajectories.", whyItMatters: "VC fuels aggressive scaling and brings governance and networks.", examples: ["Seed and Series A rounds", "Lead-investor selection"] },
+  "strategic-investors": { id: "strategic-investors", title: "Strategic Investors", category: "Investor Injection", type: "child",
+    description: "Corporates who invest for synergy, not just returns.", whyItMatters: "They can unlock distribution, data, or markets alongside the check.", examples: ["Corporate venture arms", "Channel-aligned backers"] },
+  "pitch-narrative": { id: "pitch-narrative", title: "Pitch Narrative", category: "Investor Injection", type: "child",
+    description: "The story that makes the opportunity legible and inevitable.", whyItMatters: "Capital follows conviction, and conviction follows a sharp narrative.", examples: ["The 'why now' story", "A crisp deck spine"] },
+  "due-diligence": { id: "due-diligence", title: "Due Diligence", category: "Investor Injection", type: "child",
+    description: "Readiness to withstand rigorous investor scrutiny.", whyItMatters: "Being diligence-ready accelerates closes and protects valuation.", examples: ["Clean data room", "Defensible metrics"] },
+  "capital-roadmap": { id: "capital-roadmap", title: "Capital Roadmap", category: "Investor Injection", type: "child",
+    description: "The deliberate sequencing of how and when to raise.", whyItMatters: "A roadmap aligns each raise to milestones and avoids desperate rounds.", examples: ["Milestone-based rounds", "Dilution planning"] },
+
+  /* ---------- IRANIAN AI NETWORK (renderable tree slice, sub-branch of NETWORK) ----------
+     People are leaf nodes; clicking one opens its profile in the side panel.
+     Grouped under expandable "cluster" hubs. (A richer multi-edge version of the
+     same dataset also lives in Neo4j under the separate :AINode namespace.) */
+  "ai-root": {
+    id: "ai-root", title: "Iranian AI Network", category: "Iran AI Network", type: "cluster",
+    description: "A map of Iranian AI/Data/Robotics researchers, organizations, and companies — grouped into thematic cores.",
+    whyItMatters: "It surfaces the talent and institutions an organization can connect to and inject from.",
+    examples: ["Researchers in/outside Iran", "Universities, labs, and companies", "Thematic AI cores"],
+    children: ["ai-cl-robotics", "ai-cl-llm", "ai-cl-data", "ai-cl-product", "ai-cl-multimodal", "ai-cl-vision", "ai-cl-nlp", "ai-cl-companies"],
+  },
+
+  /* clusters (expandable hubs) */
+  "ai-cl-robotics": { id: "ai-cl-robotics", title: "Robotics & Human-AI Interaction Core", category: "Iran AI Network", type: "cluster",
+    description: "Robotics, control, autonomous robots, and human-robot/human-AI interaction.",
+    children: ["ai-aghil-yousefi-koma", "ai-hadi-moradi", "ai-dorsa-sadigh", "ai-armin-salimi-badr"] },
+  "ai-cl-llm": { id: "ai-cl-llm", title: "LLM / Open AI Core", category: "Iran AI Network", type: "cluster",
+    description: "Large language models, open models, reasoning, and generative AI.",
+    children: ["ai-mahdieh-soleymani", "ai-ali-farhadi", "ai-hannaneh-hajishirzi", "ai-soheil-feizi", "ai-hanie-sedghi", "ai-ehsaneddin-asgari"] },
+  "ai-cl-data": { id: "ai-cl-data", title: "Data & Optimization Core", category: "Iran AI Network", type: "cluster",
+    description: "Algorithms, optimization, ML theory, data science, and reliable/efficient ML.",
+    children: ["ai-behnam-bahrak", "ai-vahab-mirrokni", "ai-hamed-hassani", "ai-amin-karbasi", "ai-maryam-fazel", "ai-baharan-mirzasoleiman", "ai-hamid-rabiee", "ai-hamid-beigy"] },
+  "ai-cl-product": { id: "ai-cl-product", title: "Product & Industrial AI Core", category: "Iran AI Network", type: "cluster",
+    description: "Industrial computer vision, computational imaging, and edge/efficient AI products.",
+    children: ["ai-reza-zadeh", "ai-peyman-milanfar", "ai-mohammad-rastegari"] },
+  "ai-cl-multimodal": { id: "ai-cl-multimodal", title: "Multimodal / Social AI Core", category: "Iran AI Network", type: "cluster",
+    description: "Multimodal machine learning, social AI, and affective computing.",
+    children: ["ai-mohammad-soleymani"] },
+  "ai-cl-vision": { id: "ai-cl-vision", title: "Machine Vision & Medical Core", category: "Iran AI Network", type: "cluster",
+    description: "Computer vision, biomedical image analysis, and medical imaging.",
+    children: ["ai-mohsen-ebrahimi-moghaddam", "ai-mohammad-hossein-rohban"] },
+  "ai-cl-nlp": { id: "ai-cl-nlp", title: "Persian & Enterprise NLP Core", category: "Iran AI Network", type: "cluster",
+    description: "Persian NLP, information retrieval, machine translation, and enterprise language tech.",
+    children: ["ai-heshaam-faili"] },
+  "ai-cl-companies": { id: "ai-cl-companies", title: "Iranian AI Companies & Products Core", category: "Iran AI Network", type: "cluster",
+    description: "Iranian AI companies and their products/solutions.",
+    children: ["ai-rade-ai"] },
+
+  /* people (leaf profile nodes) — role:"person" drives the profile panel */
+  "ai-aghil-yousefi-koma": { id: "ai-aghil-yousefi-koma", title: "Aghil Yousefi-Koma", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "University of Tehran / CAST", fields: ["Robotics", "Control", "Mechatronics", "Humanoid Robots", "Surena"],
+    description: "Professor at the University of Tehran and head of CAST; associated with the Surena humanoid robot projects." },
+  "ai-hadi-moradi": { id: "ai-hadi-moradi", title: "Hadi Moradi", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "University of Tehran / School of ECE", fields: ["Robotics", "Intelligent Systems", "Human-Robot Interaction", "Social Robotics", "Rehabilitation/Education Robotics"],
+    description: "Robotics and intelligent-systems researcher focused on human-robot interaction and therapeutic/educational applications." },
+  "ai-dorsa-sadigh": { id: "ai-dorsa-sadigh", title: "Dorsa Sadigh", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "Stanford University / ILIAD", fields: ["Human-AI Interaction", "Robotics", "Autonomous Agents", "Safe Interaction"],
+    description: "Stanford researcher in safe human-agent interaction, robot learning, and HRI." },
+  "ai-armin-salimi-badr": { id: "ai-armin-salimi-badr", title: "Armin Salimi Badr", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "Shahid Beheshti University", fields: ["Computational Intelligence", "Cognitive Robotics", "Autonomous Robots", "Fuzzy Logic", "Deep Reinforcement Learning"],
+    description: "Faculty at Shahid Beheshti University; works on cognitive robotics, autonomous robots, fuzzy logic, and deep RL." },
+  "ai-mahdieh-soleymani": { id: "ai-mahdieh-soleymani", title: "Mahdieh Soleymani", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "Sharif University / Machine Learning Lab", fields: ["Machine Learning", "Generative Models", "Reinforcement Learning", "Vision-Language Models"],
+    description: "Head of Sharif's Machine Learning Lab; active in ML, generative models, and vision-language models." },
+  "ai-ali-farhadi": { id: "ai-ali-farhadi", title: "Ali Farhadi", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "Microsoft AI / University of Washington", fields: ["Computer Vision", "Open AI Models", "LLM", "Edge AI"],
+    description: "Prominent AI and computer-vision researcher connected to the Microsoft AI and UW ecosystems." },
+  "ai-hannaneh-hajishirzi": { id: "ai-hannaneh-hajishirzi", title: "Hannaneh Hajishirzi", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "University of Washington / Ai2", fields: ["NLP", "LLM", "Generative AI", "Reasoning", "Open Language Models"],
+    description: "UW professor and senior Ai2 researcher; works on LLMs, reasoning, and open language models." },
+  "ai-soheil-feizi": { id: "ai-soheil-feizi", title: "Soheil Feizi", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "University of Maryland / RELAI", fields: ["AI Reliability", "Robustness", "Trustworthy ML", "Vision"],
+    description: "Works on reliable AI, robustness, and trustworthiness evaluation of AI models." },
+  "ai-hanie-sedghi": { id: "ai-hanie-sedghi", title: "Hanie Sedghi", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "Google DeepMind", fields: ["Robust Planning", "Scientific Reasoning", "Foundation Models", "Deep Learning Science"],
+    description: "DeepMind researcher on foundation models, scientific reasoning, and robust planning." },
+  "ai-ehsaneddin-asgari": { id: "ai-ehsaneddin-asgari", title: "Ehsaneddin Asgari", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "QCRI", fields: ["Multilingual NLP", "Multimodal NLP", "Language Modeling", "Bio-sequence Modeling", "Multilingual IR"],
+    description: "QCRI researcher in multilingual/multimodal NLP, language modeling, and bio/chemical applications." },
+  "ai-behnam-bahrak": { id: "ai-behnam-bahrak", title: "Behnam Bahrak", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "TEIAS / Khatam University", fields: ["Data Science", "Applied Machine Learning", "Network Science", "Decentralized Finance"],
+    description: "TEIAS member active in data science, applied ML, and network science." },
+  "ai-vahab-mirrokni": { id: "ai-vahab-mirrokni", title: "Vahab Mirrokni", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "Google Research", fields: ["Algorithms", "Optimization", "Graph Learning", "Computational Economics", "ML Systems"],
+    description: "Google Research scientist in algorithms, optimization, graph learning, and ML systems." },
+  "ai-hamed-hassani": { id: "ai-hamed-hassani", title: "Hamed Hassani", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "University of Pennsylvania / Google Research NYC", fields: ["Foundations of Data Science", "Optimization", "ML Theory", "Federated Learning"],
+    description: "Researcher in foundations of data science, optimization, ML theory, and federated learning." },
+  "ai-amin-karbasi": { id: "ai-amin-karbasi", title: "Amin Karbasi", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "Cisco Foundation AI / Stanford", fields: ["Foundation AI", "Submodular Optimization", "ML Theory", "AI Safety", "Reliability"],
+    description: "Works on foundation AI, ML theory, optimization, and AI safety/reliability." },
+  "ai-maryam-fazel": { id: "ai-maryam-fazel", title: "Maryam Fazel", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "University of Washington", fields: ["Optimization in ML/AI", "Learning and Control", "Reinforcement Learning", "Foundations of Data Science"],
+    description: "Researcher in optimization, learning and control, RL, and foundations of data science." },
+  "ai-baharan-mirzasoleiman": { id: "ai-baharan-mirzasoleiman", title: "Baharan Mirzasoleiman", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "UCLA / BigML", fields: ["Efficient ML", "Robust ML", "Coreset Selection", "Data Quality", "Scalable Learning"],
+    description: "Works on efficient/robust ML, data quality, coreset selection, and scalable learning." },
+  "ai-hamid-rabiee": { id: "ai-hamid-rabiee", title: "Hamid R. Rabiee", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "Sharif University / DML", fields: ["Machine Learning", "Complex Networks", "Multimedia Networks", "Bioinformatics", "Data Science"],
+    description: "Professor in Sharif's AI group; associated with DML and research in ML, data science, complex networks, and bioinformatics." },
+  "ai-hamid-beigy": { id: "ai-hamid-beigy", title: "Hamid Beigy", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "Sharif University of Technology", fields: ["Theoretical Machine Learning", "Deep Learning", "Stream Data Mining", "NLP", "Information Retrieval", "Data Science"],
+    description: "Professor in Sharif's AI group; works on theoretical ML, data mining, NLP, and information retrieval." },
+  "ai-reza-zadeh": { id: "ai-reza-zadeh", title: "Reza Zadeh", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "Matroid / Stanford", fields: ["Industrial Computer Vision", "Distributed ML", "Applied Mathematics", "Data Infrastructure"],
+    description: "Founder of Matroid; works on industrial computer vision, distributed ML, and data infrastructure." },
+  "ai-peyman-milanfar": { id: "ai-peyman-milanfar", title: "Peyman Milanfar", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "Google Research", fields: ["Computational Imaging", "Image Processing", "Super-Resolution", "Mobile Photography"],
+    description: "Google Research scientist in computational imaging, image processing, and super-resolution." },
+  "ai-mohammad-rastegari": { id: "ai-mohammad-rastegari", title: "Mohammad Rastegari", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "ElastixAI (prev. Xnor.ai, Apple, Meta, UW)", fields: ["Edge AI", "Efficient Inference", "AI Hardware/Software Co-design", "LLM Inference"],
+    description: "Works on edge AI, efficient inference, hardware/software co-design, and LLM inference infrastructure." },
+  "ai-mohammad-soleymani": { id: "ai-mohammad-soleymani", title: "Mohammad Soleymani", category: "Iran AI Network", type: "child", role: "person",
+    status: "Outside Iran / international bridge", org: "USC ICT / IHP Lab", fields: ["Multimodal ML", "Social AI", "Behavior Understanding", "Affective Computing"],
+    description: "USC ICT researcher and head of the IHP Lab; works on multimodal ML, social AI, and affective computing." },
+  "ai-mohsen-ebrahimi-moghaddam": { id: "ai-mohsen-ebrahimi-moghaddam", title: "Mohsen Ebrahimi Moghaddam", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "Shahid Beheshti University", fields: ["Computer Vision", "Image Processing", "Medical Imaging", "Organizational AI Assistants"],
+    description: "Professor and dean of the Faculty of Computer Science and Engineering at Shahid Beheshti University; works on machine vision and medical imaging." },
+  "ai-mohammad-hossein-rohban": { id: "ai-mohammad-hossein-rohban", title: "Mohammad Hossein Rohban", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "Sharif University of Technology", fields: ["Biomedical Image Analysis", "Computer Vision", "Machine Learning", "Deep Learning", "OOD Detection", "Anomaly Detection"],
+    description: "Associate professor in Sharif's AI group; works on machine vision, biomedical image analysis, deep learning, OOD and anomaly detection." },
+  "ai-heshaam-faili": { id: "ai-heshaam-faili", title: "Heshaam Faili", category: "Iran AI Network", type: "child", role: "person",
+    status: "Inside Iran", org: "University of Tehran / IPM", fields: ["Persian NLP", "Information Retrieval", "Machine Translation", "Computational Linguistics"],
+    description: "Researcher in Persian NLP, information retrieval, machine translation, and computational linguistics." },
+
+  /* company */
+  "ai-rade-ai": { id: "ai-rade-ai", title: "Rade AI", category: "Iran AI Network", type: "child", role: "company",
+    status: "Inside Iran", org: "Tehran", fields: ["Enterprise RAG", "Digital Listening", "Social Network Analysis", "NLP", "Big Data", "Business Intelligence", "Image and Video Processing"],
+    description: "Iranian AI/data company; RAG-based enterprise assistant, digital listening, social network analysis, BI, and image/video processing.",
+    examples: ["Enterprise Smart Assistant", "Digital Listening", "Smart Investment Advisor"] },
+};
+
+export const HEAD_IDS = ["mindset", "science", "talent", "network"];
+export const HEAD_ANGLES = { mindset: 222, science: 318, talent: 138, network: 42 };

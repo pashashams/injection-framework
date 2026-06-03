@@ -1,0 +1,20 @@
+# Local lightweight fa->en translation microservice (localhost-only).
+# Install inside a virtual environment (see README.md) — do NOT install globally.
+#
+# IMPORTANT: torch is intentionally NOT listed here. Install the CPU-only build
+# separately from PyTorch's CPU index so pip never pulls a huge CUDA wheel:
+#
+#     python -m pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+#
+# `npm run translate:install` does this for you (CPU torch first, then this file).
+
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29,<1.0
+transformers>=4.40,<4.46
+sentencepiece>=0.2.0,<0.3
+# protobuf is needed by the mT5 SentencePiece tokenizer on some setups; pin <5
+# to avoid incompatibilities with the transformers version above.
+protobuf>=3.20,<5
+# torch 2.2.x is built against NumPy 1.x — pin <2 or torch fails to init NumPy
+# ("_ARRAY_API not found") on Windows. Keep this constraint with torch 2.2.2.
+numpy<2

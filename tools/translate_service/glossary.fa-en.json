@@ -1,0 +1,8 @@
+{
+  "_comment": "fa->en glossary of protected terms (proper nouns, org/project names, technical AI terms). Keys are exact Persian substrings; values are the English to emit. These are NEVER sent to the model — they are split out before translation and inserted as the English value, so the small model can't mistranslate them. Add entries freely; longer phrases are matched before shorter ones. Keys starting with '_' are ignored.",
+  "شبکه هوش مصنوعی ایران": "Iran Artificial Intelligence Network",
+  "بینایی ماشین": "Computer Vision",
+  "هوش مصنوعی": "Artificial Intelligence",
+  "علی فرهادی": "Ali Farhadi",
+  "پویان شمس": "Pouyan Shams"
+}

@@ -1,0 +1,28 @@
+/* Global reset + full-viewport canvas.
+   The InjectionGraph component carries its own visual styling (theme colors,
+   grid, fonts) inline, so this file only needs to give it a clean, full-height
+   stage to render into and remove default browser margins. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a0b;
+  color: #f4f4f3;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* Remove the default tap-highlight on mobile for a cleaner feel */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
